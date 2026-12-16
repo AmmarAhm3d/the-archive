@@ -1,0 +1,13 @@
+%This File Compute the Coloumb Force between two Charges%
+clear all
+close all
+clc
+%The User will Input the Values for the charges and the distance between
+%them
+q1=input('Enter the value of first charge = \n');
+q2=input('Enter the value of second charge = \n');
+r=input('Enter the value of distance between the charges in meters = \n');
+k=9e9; % Value of the Constant k%
+% Calculation Portion %
+F= k*(q1*q2)/r^2;
+disp(['The force between the charges are = ', num2str(F),'N']);
