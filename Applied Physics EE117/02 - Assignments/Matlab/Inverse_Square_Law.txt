@@ -1,0 +1,14 @@
+%Gravitational Force follows inverse square law:
+
+%Input Variables:
+mass_1=input('Enter the value of mass 1 ');
+mass_2=input('Enter the value of mass 2 ');
+r=input('Enter a positve value of distance ');
+G=6.67*10^(-11); %Gravitational constant value in the units of Nm^2/kg^2:
+
+%Calculations:
+
+dr=r/200;         %calculates the Step Size":
+distance=r:dr:2*r;  %creates an array of 200 values:
+force=G.*mass_1.*mass_2./(distance.^2); %computes the value  of Gravitational Force:
+plot(distance.^2,force,'LineWidth',2.5),xlabel('Distance in meters^2'),ylabel('Force in Kgm/s^2')

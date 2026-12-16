@@ -1,0 +1,88 @@
+%%Vectors
+%List of numbers
+%Enclose in square brackets
+%Matlab treat every number as a vector
+%example 
+a=[1 2 3 4 5];
+b=[6 7 8 9 10];
+%% Semicolon ;The semicolon cnn be used to construct arrays, 
+%supress output from a MATLAB command, 
+%or to separate commands entered on the same line.
+
+%%% Addition of vectors
+add=a+b
+%%% Subtraction of vectors
+subt=b-a
+%% Multiplication of a vector by a scalar
+g=5*a
+h=4*b
+%%%%%%%%
+%(a) a + b
+%(b) a* b
+%(c) a*c
+%(d) a.*d
+%(e) a.*b
+%% norm can be used to find the magnitude of a vector
+
+%% Dot Product of Real Vectors
+A1 = [4 -1 2];
+B1 = [2 -2 -1];
+DotProduct = dot(A1,B1)
+%% Cross  Product of Real Vectors
+a1 = [1 2 3]; 
+b1= [4 5 6];
+crossproduct = cross(a1,b1) 
+%% Angle theta
+u=[1 2 0];
+ v=[1 0 0];
+ CosTheta=dot (u,v)/(norm(u)*norm(v))
+ %% theta in Degrees
+ ThetaInDegree=acosd(CosTheta)
+%% Plotting Vectors
+% a = [0 1 3];
+% b = [1 1 0];
+% c = a+b;
+% %  zeros(n). Zeros funtion can be used to form a nxn matrix. 
+% starts = zeros(3,3);
+% ends = [a;b;c];
+%% quiver A quiver plot displays velocity vectors as arrows with components (u,v) at the points (x,y).
+% quiver3(starts(:,1), starts(:,2), starts(:,3), ends(:,1), ends(:,2), ends(:,3))
+% axis equal
+
+%% Projectile trajectory
+x=1:0.1:80;
+g=9.8;
+v0=30;
+theta=30;
+y=x.*tand(theta)-x.^2*g/(2*v0^2*(cosd(theta)^2));
+plot(x,y,'ro')
+hold on;
+theta1=45;
+y1=x.*tand(theta1)-x.^2*g/(2*v0^2*(cosd(theta1)^2));
+xlabel('x')
+ylabel('y')
+title('Projectile trajectory')
+plot(x,y1,'o')
+theta2=60;
+y2=x.*tand(theta2)-x.^2*g/(2*v0^2*(cosd(theta2)^2));
+plot(x,y2,'go')
+
+%% Projectile Range and angle of projection relation 
+theta_new=0:10:90;
+R=v0^2*sind(2*theta_new)/g;
+plot(theta_new,R,'ro')
+xlabel('theta')
+ylabel('R')
+title('Projectile Range')
+%% Projectile HEIGHT and angle of projection relation 
+theta_new=0:10:180;
+H=v0^2*sind(theta_new).^2/(2*g);
+plot(theta_new,H,'ro')
+xlabel('theta')
+ylabel('H')
+title('Projectile hEIGHT')
+
+
+
+
+
